@@ -34,26 +34,27 @@ public class PersonServiceImp implements PersonService {
     }
 
     public List<Person> search(String query){
-        if (people == null){
+        if (people == null)
             GetPeople();
-        }
 
-        List<Person> p = new ArrayList<>();
+        List<Person> persons = new ArrayList<>();
 
-        for  (Person person : people) {
-            if (person.getName().toLowerCase().contains(query.toLowerCase())){
-                p.add(person);
+        for  (Person p : people) {
+            if (p.getName().toLowerCase().contains(query.toLowerCase())){
+                persons.add(p);
             }
         }
-        LogQueries(query);
-        return  p;
+        if (!persons.isEmpty())
+            LogQueries(query);
+
+        return  persons;
     }
 
     @Override
     public Optional<Person> get(long id) {
-        if (people == null){
+        if (people == null)
             GetPeople();
-        }
+
 
         for (Person person : people) {
             if (person.getId() == (int)id) {

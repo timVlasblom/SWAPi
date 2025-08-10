@@ -6,7 +6,6 @@ import com.qnh.qforce.service.FilmDeserializeService;
 import com.qnh.qforce.service.IntegerDeserializeService;
 
 import java.util.List;
-import java.util.Map;
 
 public class PersonImp implements Person {
 
@@ -88,7 +87,6 @@ public class PersonImp implements Person {
         return movies;
     }
 
-    @JsonProperty("films")
     public void setMovies(List<Movie> movies) {
         this.movies = movies;
     }

@@ -3,9 +3,7 @@ package com.qnh.qforce.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qnh.qforce.domain.Movie;
 import com.qnh.qforce.domain.MovieImp;
-import com.qnh.qforce.domain.PersonImp;
 
 import java.io.IOException;
 import java.net.URI;
@@ -31,10 +29,10 @@ public class MovieService {
                     .GET()
                     .build();
 
-            HttpResponse<String> postResponse = null;
-            postResponse = client.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> postResponse = client.send(request, HttpResponse.BodyHandlers.ofString());
             String body = postResponse.body();
-            movieList = objectMapper.readValue(body, new TypeReference<List<MovieImp>>(){});
+            movieList = objectMapper.readValue(body, new TypeReference<>() {
+            });
 
         } catch (URISyntaxException | InterruptedException | IOException e) {
             throw new RuntimeException(e);

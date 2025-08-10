@@ -40,10 +40,10 @@ public class FilmDeserializeService extends JsonDeserializer<List<Movie>> {
 
         List<MovieImp> movieImps = new ArrayList<>();
 
-        for (String movie : movies) {
-            for (MovieImp movieImp : movieList) {
-                if (movie.equals(movieImp.getUrl())) {
-                    movieImps.add(movieImp);
+        for (String m : movies) {
+            for (MovieImp movie : movieList) {
+                if (m.equals(movie.getUrl())) {
+                    movieImps.add(movie);
                 }
             }
         }

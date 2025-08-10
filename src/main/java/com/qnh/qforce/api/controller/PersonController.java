@@ -33,16 +33,21 @@ public class PersonController {
     @GetMapping(params = "id")
     public String getPerson(@RequestParam Integer id) throws JsonProcessingException {
         objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
+
         Optional<Person> p = personService.get(id);
         Person person = p.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Person not found"));
+
         return objectMapper.writeValueAsString(person);
     }
 
     @GetMapping(params = "query")
     public String getPerson(@RequestParam String query) throws JsonProcessingException {
         objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
-        List<Person> p = personService.search(query);
+        List<Person> persons = personService.search(query);
 
-        return objectMapper.writeValueAsString(p);
+        if (persons.isEmpty())
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Person not found");
+
+        return objectMapper.writeValueAsString(persons);
     }
 }
